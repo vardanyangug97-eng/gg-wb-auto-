@@ -38,4 +38,32 @@ def home():
                     messages.append(f'WB API HTTP {r.status_code}')
                 except requests.RequestException:messages.append('WB API կապի սխալ')
     return render_template_string(PAGE,items=items,seller=seller,markup=markup,messages=messages)
+     @app.route('/test-product/<int:nm>')
+def test_product(nm):
+    from concurrent.futures import ThreadPoolExecutor
+
+    def check(i):
+        url = (
+            f'https://basket-{i:02d}.wbbasket.ru/'
+            f'vol{nm//100000}/part{nm//1000}/'
+            f'{nm}/info/ru/card.json'
+        )
+        try:
+            r = requests.get(url, timeout=4)
+            if r.ok:
+                data = r.json()
+                if isinstance(data, dict) and data.get('imt_name'):
+                    return {'url': url, 'data': data}
+        except (requests.RequestException, ValueError):
+            pass
+        return None
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for result in pool.map(check, range(1, 51)):
+            if result:
+                return result
+
+    return {'error': 'Product data not found'}, 404
+
+
 if __name__=='__main__':app.run(host='127.0.0.1',port=8000)
