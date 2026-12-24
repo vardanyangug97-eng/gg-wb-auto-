@@ -2,6 +2,7 @@ import os,re,requests
 from flask import Flask,request,render_template_string
 from functools import wraps
 app=Flask(__name__)
+app.json.ensure_ascii = False
 PAGE='''<!doctype html><html lang="hy"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GG Group WB</title><style>body{font:17px system-ui;background:#f4f2f7;margin:0;color:#222}main{max-width:640px;margin:24px auto;padding:24px;background:white;border-radius:18px}textarea,select,input,button{box-sizing:border-box;width:100%;padding:12px;margin:8px 0;font:inherit;border:1px solid #ccc;border-radius:8px}button{background:#7935ae;color:white;border:0}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><main><h1>GG Group</h1><p>WB Auto Cards — փորձնական տարբերակ</p><form method="post"><label>Վաճառող</label><select name="seller"><option value="GURGEN" {% if seller=='GURGEN' %}selected{% endif %}>Գուրգեն</option><option value="NONA" {% if seller=='NONA' %}selected{% endif %}>Նոնա</option></select><label>Արտիկուլ — շտրիխկոդեր</label><textarea name="items" rows="8" required>{{items}}</textarea><label>Գնի ավելացում (%)</label><input name="markup" type="number" min="0" max="1000" value="{{markup}}"><button>Ստուգել ցուցակը</button><button name="action" value="api">Ստուգել նաև WB API կապը</button></form>{% for msg in messages %}<p>{{msg}}</p>{% endfor %}<p>Այս տարբերակը քարտեր չի հրապարակում։</p></main></html>'''
 @app.before_request
 def auth():
