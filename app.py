@@ -61,7 +61,11 @@ def test_product(nm):
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         for result in pool.map(check, range(1, 51)):
-            if result:
+                        if result:
+                return app.response_class(
+                    app.json.dumps(result, indent=2),
+                    content_type='application/json; charset=utf-8'
+                )
                 return result
 
     return {'error': 'Product data not found'}, 404
