@@ -38,7 +38,7 @@ def home():
                     messages.append(f'WB API HTTP {r.status_code}')
                 except requests.RequestException:messages.append('WB API կապի սխալ')
     return render_template_string(PAGE,items=items,seller=seller,markup=markup,messages=messages)
-     @app.route('/test-product/<int:nm>')
+@app.route('/test-product/<int:nm>')
 def test_product(nm):
     from concurrent.futures import ThreadPoolExecutor
 
